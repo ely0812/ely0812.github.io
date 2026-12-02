@@ -515,6 +515,14 @@
       "section": "digital"
     }
   ],
+  "hot": {
+    "enabled": true,
+    "items": 12,
+    "perList": 6,
+    "searchPerRun": 3,
+    "refreshHours": 12,
+    "fetchHours": 3
+  },
   "limits": {
     "searchPerRun": 8,
     "productsPerList": 10,

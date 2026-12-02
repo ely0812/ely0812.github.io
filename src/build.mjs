@@ -28,6 +28,11 @@ const sections = (config.sections ?? [])
 const root = new URL(base).pathname.replace(/\/$/, '');
 const href = (p) => `${root}${p}`;
 const sectionName = Object.fromEntries(sections.map((sec) => [sec.slug, sec.name]));
+// '요즘 많이 찾는' 품목(핫딜 게시판에 자주 올라온 품목을 쿠팡에서 찾은 결과). 상품이 있는 것만.
+const hot = (state.hot ?? []).filter((h) => list(`hot:${h.type}`).length);
+const hotDesc = '최근 2주 동안 여러 핫딜 게시판에 자주 올라온 품목을 쿠팡에서 찾아 모았습니다. 가격은 쿠팡 기준이라 게시판에 올라온 가격과 다를 수 있습니다.';
+const hotAnchor = (i) => `hot-${i + 1}`;
+const hotChips = (rel) => `<ul class="chips">${hot.map((h, i) => `<li><a href="${rel}#${hotAnchor(i)}">${esc(h.q)}</a></li>`).join('')}</ul>`;
 
 function card(p, extra = '') {
   const st = priceStats(p);
@@ -63,7 +68,7 @@ function page({ path: urlPath, title, description, body, items = [], crumbs = []
   const rel = notFound ? `${root}/` : depth ? '../'.repeat(depth) : './';
   const ld = !notFound && pageGraph({ base, path: urlPath, title, description, siteName: config.siteName, lang: config.lang, updatedAt: state.updatedAt, crumbs, items, faq });
   const ogImage = items[0]?.image || `${base}/og.png`;
-  const nav = [['', '홈'], ['deals/', '가격 하락'], ['goldbox/', '골드박스'], ...sections.map((sec) => [`topic/${sec.slug}/`, sec.name])]
+  const nav = [['', '홈'], ...(hot.length ? [['hot/', '요즘 많이 찾는']] : []), ['deals/', '가격 하락'], ['goldbox/', '골드박스'], ...sections.map((sec) => [`topic/${sec.slug}/`, sec.name])]
     .map(([href, label]) => `<a href="${rel}${href}">${esc(label)}</a>`).join('');
   return `<!doctype html>
 <html lang="${config.lang}">
@@ -149,8 +154,13 @@ const dropTag = (p) => {
 
 add({
   path: '/', title: config.siteName, description: config.siteDescription, items: list('goldbox').slice(0, 8),
-  shown: [...drops.slice(0, 8).map((d) => d.product), ...list('goldbox').slice(0, 8), ...sections.flatMap((sec) => preview(sec))],
+  shown: [...drops.slice(0, 8).map((d) => d.product), ...hot.slice(0, 8).map((h) => list(`hot:${h.type}`)[0]), ...list('goldbox').slice(0, 8), ...sections.flatMap((sec) => preview(sec))],
   body: `<p class="lead">${esc(config.siteDescription)}</p>
+${hot.length ? `<h2><a href="${href('/hot/')}">요즘 많이 찾는 물건</a></h2>
+<p class="meta">${esc(hotDesc)}</p>
+${hotChips(href('/hot/'))}
+${grid(hot.slice(0, 8).map((h) => list(`hot:${h.type}`)[0]))}
+<p><a href="${href('/hot/')}">요즘 많이 찾는 물건 전체 보기 →</a></p>` : ''}
 ${drops.length ? `<h2>오늘 가격이 내려간 상품</h2>${grid(drops.slice(0, 8).map((d) => d.product), dropTag)}` : ''}
 <h2>골드박스 특가</h2>${grid(list('goldbox').slice(0, 8))}
 ${sections.map((sec) => `<h2><a href="${href(`/topic/${sec.slug}/`)}">${esc(sec.name)}</a></h2>
@@ -168,6 +178,17 @@ for (const sec of sections) {
 ${secDrops.length ? `<h2>가격이 내려간 ${esc(sec.name)} 상품</h2>${grid(secDrops.slice(0, 8), dropTag)}` : ''}
 <h2>품목별 최저가 가이드</h2>${guideLinks(sec.guides)}
 ${sec.categories.map((c) => `<h2><a href="${href(`/best/${c.slug}/`)}">${esc(c.name)} 베스트</a></h2>${grid(list(`best:${c.slug}`).slice(0, 8))}`).join('\n')}`,
+  });
+}
+
+if (hot.length) {
+  const items = hot.flatMap((h) => list(`hot:${h.type}`));
+  add({
+    path: '/hot/', title: '요즘 많이 찾는 물건 쿠팡 가격', description: hotDesc, items: hot.map((h) => list(`hot:${h.type}`)[0]),
+    crumbs: crumbsFor(null, { name: '요즘 많이 찾는', path: '/hot/' }), shown: items,
+    body: `<p class="lead">${esc(hotDesc)}</p>
+${hotChips('')}
+${hot.map((h, i) => `<h2 id="${hotAnchor(i)}">${i + 1}. ${esc(h.q)}</h2>${grid(list(`hot:${h.type}`))}`).join('\n')}`,
   });
 }
 
