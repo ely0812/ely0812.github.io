@@ -12,6 +12,8 @@ test('keywordOf keeps brand + item, drops sizes, counts and model numbers', () =
   assert.equal(keywordOf('샤오미 미지아 구강세정기 2세대 MEO705'), '샤오미 미지아 구강세정기');
   assert.equal(keywordOf('일리윤 세라마이드 아토로션 564ml x2 + 350ml'), '일리윤 세라마이드 아토로션');
   assert.equal(keywordOf('비비고 왕교자1.05kg/8봉 53,280'), '비비고 왕교자');
+  assert.equal(keywordOf('네이버멤버십 비비고 한섬만두 1.2kg'), '비비고 한섬만두');
+  assert.equal(keywordOf('참진미채 국내가공 1kg'), '참진미채');
   assert.equal(keywordOf('파워에이드 스칼렛 스톰, 600ml, 20개'), '파워에이드 스칼렛 스톰');
   assert.equal(keywordOf('펩시 제로 라임or제로카페인 210ml 60캔'), '펩시 라임');
 });
@@ -72,5 +74,7 @@ test('relevant keeps search results that are the item, and the brand when enough
   ];
   assert.deepEqual(relevant(found, { q: '샤오미 구강세정기', type: '구강세정기' }).map((p) => p.productName), ['샤오미 미지아 구강세정기 MEO701', '샤오미 구강 세정기 휴대용']);
   assert.equal(relevant([{ productName: '앤커 파워뱅크 20000' }], { q: '앤커 보조배터리', type: '보조배터리' }).length, 1);
-  assert.equal(relevant([{ productName: '피자 치즈' }], { q: '피자마루 피자', type: '피자' }).length, 1);
+  assert.equal(relevant([{ productName: '피자 치즈' }], { q: '피자마루 피자', type: '피자' }).length, 0);
+  assert.equal(relevant([{ productName: 'WD My Passport 외장하드' }], { q: 'WD 외장하드', type: '외장하드' }).length, 1);
+  assert.equal(relevant([{ productName: '차이슨 BLDC 선풍기 LED 리모컨' }, { productName: '신일 선풍기' }], { q: 'LED 차이슨 BLDC 온도조절', type: '온도조절' }).length, 1);
 });

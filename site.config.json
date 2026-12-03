@@ -541,6 +541,8 @@
       7
     ],
     "digestHour": 7,
+    "hotDigest": true,
+    "hotDigestHour": 19,
     "tiers": {
       "insane": 50,
       "hot": 30

@@ -24,7 +24,7 @@ const STOP = new Set(['무료', '무배', '무료배송', '할인', '특가', '�
   '선물용', '일반형', '오리지널', '오리지날', '국내산', '대용량', '세트', '구성', '택일', '모음', '외', '재입고', '카드', '적용',
   '최저가', '역대가', '핫딜', '네이버', '쿠팡', '지마켓', '롯데온', '옥션', '하이마트', '컬리', '신세계', '카카오', '토스',
   '삼성월렛머니', '개입', '박스', '정품', '공식', '신상', '신제품', '기획', '증량', '개월', '블프', '블랙프라이데이',
-  '주요', '정리', '세대', '프로', '제로', '예약', '판매', '선착순', '안내', '정보', '오후', '업뎃', '가격다양', '직구', '해외', '상품', '제품', '천원', '만원', '이상', '결제', '한도', '끌올', '특등급', '종세트', '고소한', '남여공용',
+  '주요', '정리', '세대', '프로', '제로', '예약', '판매', '선착순', '안내', '정보', '오후', '업뎃', '가격다양', '직구', '해외', '상품', '제품', '국내가공', '국내생산', '국산', '천원', '만원', '이상', '결제', '한도', '끌올', '특등급', '종세트', '고소한', '남여공용',
   '남녀공용', '라운드', '슬라이스', '직송', '모음전', '균일가', '가격', '구매', '인하', '역대', '최저', '타임딜', '오늘', '까지',
   // ~/shorts-affiliate site.py의 _GENERIC
   '겨울', '여름', '휴대용', '프리미엄', '고급', '아기', '유아', '아동', '키즈', '신상품', '화이트', '블랙', '그레이', '국내', '등']);
@@ -37,6 +37,9 @@ const MODIFIERS = new Set(['무선', '유선', '미니', '휴대용', '블루투
 const SYNONYMS = { 파워뱅크: '보조배터리', 파워플로서: '구강세정기', 워터픽: '구강세정기', 물걸레청소기: '물걸레', 무선이어폰: '이어폰', 버즈: '이어폰' };
 // 물건이 아닌 '종류'(이게 종류로 뽑히면 버린다)
 const NOT_ITEM = new Set(['기능', '본체', '메뉴', '만원대', '카할', '갓세일', '슈퍼세일', '당근페이', '네이버페이', '할인', '결제시', '펀딩', '소스']);
+
+// 이런 말이 들어간 낱말은 쇼핑몰·결제 조건이라 검색어에서 뺀다('네이버멤버십' 등)
+const SHOP_PARTS = ['멤버십', '네멤', '네이버', '쿠팡', '지마켓', '옥션', '롯데온', '컬리', '하이마트', '와우', '스마일클럽', '카드'];
 
 const decode = (s) => s
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
@@ -76,7 +79,7 @@ export function keywordOf(phrase) {
   t = t.replace(/\d[\d.,]*\s*(?:개입|개|봉|팩|캔|입|매|롤|구|정|박스|종|세트|병|포|장|인치|와트|리터)/g, ' ');
   const toks = t.split(/\s+/)
     .map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
-    .filter((w) => w && !/\d/.test(w) && !STOP.has(w) && !/^x$/i.test(w));
+    .filter((w) => w && !/\d/.test(w) && !STOP.has(w) && !/^x$/i.test(w) && !SHOP_PARTS.some((x) => w.includes(x)));
   return toks.slice(0, 4).join(' ');
 }
 
@@ -151,8 +154,12 @@ export async function refresh(store, { today, fetcher = get, wait = 1000, log = 
 export function rankHot(store, { today, days = HOT_DAYS, limit = 12 } = {}) {
   const cutoff = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
   const groups = new Map();
-  for (const p of Object.values(store.posts ?? {})) {
-    if (p.day < cutoff) continue;
+  for (const stored of Object.values(store.posts ?? {})) {
+    if (stored.day < cutoff) continue;
+    // 규칙을 고친 뒤에도 쌓여 있던 품목에 새 규칙이 적용되도록 다시 다듬는다.
+    const kw = keywordOf(stored.kw);
+    const p = { ...stored, kw, type: itemType(kw) };
+    if (!p.type || !words(kw).length) continue;
     const g = groups.get(p.type) ?? { type: p.type, score: 0, posts: 0, srcs: new Set(), kws: new Map(), last: '' };
     const w = 1 + Math.min(2, Math.log1p(p.votes ?? 0) / 2);
     g.score += w;
@@ -175,15 +182,21 @@ export function rankHot(store, { today, days = HOT_DAYS, limit = 12 } = {}) {
     .slice(0, limit);
 }
 
-/** 검색 결과 중 정말 그 물건인 것만: 이름에 종류 낱말이 들어 있어야 한다. 브랜드가 맞는 게 여럿이면 그것만. */
+/** 검색 결과 중 정말 그 물건인 것만.
+ * - 브랜드(검색어 첫 낱말이 종류가 아닐 때)가 있으면 이름에 브랜드가 든 것만. 하나도 없으면 다른 물건이다('피자마루 피자' → 냉동 피자 X).
+ * - 이름에 종류 낱말이 든 것을 고르고, 종류를 잘못 잡았을 때(예: '온도조절')는 검색어 낱말이 2개 이상 겹치는 것으로 대신한다. */
 export function relevant(found, { q, type }) {
+  const flat = (s) => String(s ?? '').replace(/\s+/g, '').toLowerCase();
   const raw = Object.entries(SYNONYMS).filter(([, v]) => v === type).map(([k]) => k);
-  const hit = (name) => [type, ...raw].some((t) => name.replace(/\s+/g, '').includes(t));
-  const same = found.filter((p) => hit(p.productName ?? ''));
-  const brand = q.split(' ')[0];
-  if (brand && brand !== type) {
-    const branded = same.filter((p) => (p.productName ?? '').includes(brand));
-    if (branded.length >= 2) return branded;
+  const toks = q.split(' ').filter(Boolean);
+  const brand = toks[0] !== type ? toks[0] : '';
+  let pool = found;
+  if (brand) {
+    pool = found.filter((p) => flat(p.productName).includes(flat(brand)));
+    if (!pool.length) return [];
   }
-  return same;
+  const same = pool.filter((p) => [type, ...raw].some((t) => flat(p.productName).includes(flat(t))));
+  if (same.length) return same;
+  const others = toks.filter((t) => t !== type);
+  return others.length >= 2 ? pool.filter((p) => others.filter((t) => flat(p.productName).includes(flat(t))).length >= 2) : [];
 }

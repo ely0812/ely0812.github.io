@@ -58,6 +58,25 @@ if (config.telegram.morningDigest && state.digestDate !== today0 && kstHour >= (
     else console.warn(`⚠ 아침 요약 전송 실패: ${res.status} ${await res.text()}`);
   }
 }
+// Evening "요즘 많이 찾는 물건": once a day from hotDigestHour (KST) to 23시, the top hot-deal items
+// (see src/hotdeal.mjs) with one Coupang product each. Prices are Coupang's, not the board's.
+if (config.telegram.hotDigest && state.hotDigestDate !== today0 && kstHour >= (config.telegram.hotDigestHour ?? 19) && kstHour < 23) {
+  const top = (state.hot ?? [])
+    .map((h) => ({ h, p: (state.lists[`hot:${h.type}`] ?? []).map((id) => products[id]).find(Boolean) }))
+    .filter((x) => x.p).slice(0, 5);
+  if (top.length >= 3) {
+    const lines = top.map(({ h, p }, i) => `${i + 1}. <b>${escAttr(h.q)}</b>\n    <a href="${escAttr(p.url)}">${escAttr(p.name)}</a>\n    ${p.price.toLocaleString('ko-KR')}원${p.rocket ? ' 🚀' : ''}`);
+    const text = `<i>${escAttr(config.disclosure)}</i>\n\n🔥 <b>요즘 많이 찾는 물건 TOP ${top.length}</b>\n최근 2주 핫딜 게시판에 자주 올라온 품목을 쿠팡에서 찾았어요. 가격은 쿠팡 기준이에요.\n\n${lines.join('\n\n')}\n\n📊 <a href="${config.baseUrl.replace(/\/$/, '')}/hot/">전체 보기</a>`;
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }),
+    });
+    if (res.ok) { state.hotDigestDate = today0; console.log('✔ 요즘 많이 찾는 물건 게시'); }
+    else console.warn(`⚠ 요즘 많이 찾는 물건 전송 실패: ${res.status} ${await res.text()}`);
+  }
+}
+
 const posted = new Set(state.telegramPosted ?? []);
 const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // KST date
 const drops = priceDrops(products, { minDropPercent: 3, limit: 100 })

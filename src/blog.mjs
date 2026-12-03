@@ -5,6 +5,7 @@
 //
 // Per day: one price-drop roundup, plus one flash-deal post (>= tiers.insane %) if any,
 // otherwise one buying guide (rotated; a guide is not repeated within 30 days).
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -39,7 +40,7 @@ const dateKo = `${mm}월 ${dd}일`;
 const dataKst = new Date(Date.parse(state.updatedAt) + 9 * 36e5);
 const asOf = `${dataKst.getUTCFullYear()}년 ${dataKst.getUTCMonth() + 1}월 ${dataKst.getUTCDate()}일 ${dataKst.getUTCHours()}시`;
 // Flash deals end within hours, so they stay on Telegram; drafts wait for review and would go stale.
-const blog = { maxPerDay: 2, roundupSize: 5, guideRepeatDays: 30, includeFlash: false, ...(config.blog ?? {}) };
+const blog = { maxPerDay: 2, roundupSize: 5, guideRepeatDays: 30, includeFlash: false, hotGuideDays: 7, ...(config.blog ?? {}) };
 const insane = config.telegram?.tiers?.insane ?? 50;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -182,17 +183,38 @@ function flash() {
   };
 }
 
+// '요즘 많이 찾는 물건'(src/hotdeal.mjs, state.hot)을 가이드 글 모양으로. 기존 업로드 도구가 그대로 받도록
+// kind는 'guide'이고 slug만 'hot-'으로 시작한다. 섹션은 상품의 쿠팡 분류에서 정한다(없으면 자취·생필품).
+const sectionByCategory = { ...Object.fromEntries(config.categories.map((c) => [c.name, c.section])), 로켓프레시: 'living' };
+function hotGuides() {
+  return (state.hot ?? []).map((h) => {
+    const key = `hot:${h.type}`;
+    const items = list(key);
+    const votes = {};
+    for (const p of items) { const sec = sectionOf[p.id] ?? sectionByCategory[p.category]; if (sec) votes[sec] = (votes[sec] ?? 0) + 1; }
+    const section = Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'living';
+    return {
+      hot: true, key, slug: `hot-${crypto.createHash('sha1').update(h.type).digest('hex').slice(0, 8)}`,
+      title: h.q, keyword: h.q, section,
+      intro: `${h.q}, 최근 2주 핫딜 게시판에 올라와 관심을 모은 품목이에요. 게시판에 올라온 가격이 아니라 쿠팡에서 직접 찾은 상품과 가격 기록이에요.`,
+    };
+  });
+}
+
 function guide() {
   const recent = new Set(ledger.posts.filter((x) => x.kind === 'guide' && daysAgo(x.date) < blog.guideRepeatDays).map((x) => x.guide));
+  // 인기 품목 가이드는 hotGuideDays(기본 7일)에 한 번, 상품 3개 이상인 것 중 순위가 가장 높은 것을 먼저 쓴다.
+  const hotRecent = ledger.posts.some((x) => x.kind === 'guide' && x.guide?.startsWith('hot-') && daysAgo(x.date) < blog.hotGuideDays);
+  const hotPick = blog.hotGuideDays > 0 && !hotRecent && hotGuides().find((g) => !recent.has(g.slug) && list(g.key).length >= 3);
   const candidates = config.guides.filter((g) => !recent.has(g.slug) && list(`guide:${g.slug}`).length >= 3);
-  if (!candidates.length) return null;
+  if (!hotPick && !candidates.length) return null;
   // Prefer the guide with the most items on sale; rotate by day among ties (or when none are).
   const onSale = (g) => list(`guide:${g.slug}`).filter(usual).length;
-  const most = Math.max(...candidates.map(onSale));
+  const most = hotPick ? 0 : Math.max(...candidates.map(onSale));
   const pool = candidates.filter((g) => onSale(g) === most);
-  const g = pool[Math.floor(Date.parse(today) / 864e5) % pool.length];
+  const g = hotPick || pool[Math.floor(Date.parse(today) / 864e5) % pool.length];
   // On-sale items first (biggest discount first), then the rest in search order.
-  const all = list(`guide:${g.slug}`);
+  const all = list(g.key ?? `guide:${g.slug}`);
   const sale = all.filter(usual).sort((a, b) => usual(b).percent - usual(a).percent);
   // One option per product: color/size variants of the same item would waste slots.
   const seen = new Set();
