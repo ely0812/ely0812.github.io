@@ -28,6 +28,30 @@ const sections = (config.sections ?? [])
 const root = new URL(base).pathname.replace(/\/$/, '');
 const href = (p) => `${root}${p}`;
 const sectionName = Object.fromEntries(sections.map((sec) => [sec.slug, sec.name]));
+// 유튜브 쇼츠 '로우프라이스 사자'에 나온 상품. 맥의 쇼츠 자동화가 shorts/videos.json을 매일 올린다.
+// 공개 시각(publishAt)이 지난 영상만 싣는다(예약 공개 전 영상이 먼저 보이지 않게).
+let shortsVideos = [];
+try {
+  const nowIso = new Date().toISOString();
+  shortsVideos = (await read('shorts/videos.json')).videos
+    .filter((v) => v.link?.startsWith('https://link.coupang.com/') && (!v.publishAt || new Date(v.publishAt).toISOString() <= nowIso))
+    .sort((a, b) => String(b.publishAt || b.day).localeCompare(String(a.publishAt || a.day)));
+} catch { /* 파일이 없으면 쇼츠 페이지를 만들지 않는다 */ }
+const shortsDesc = '유튜브 쇼츠 「로우프라이스 사자」에 나온 상품을 최신 영상부터 모았습니다. 가격은 영상을 만든 때 기준이라 지금 쿠팡 가격과 다를 수 있습니다.';
+function shortsCard(v) {
+  const when = (v.publishAt || v.day || '').slice(0, 10);
+  return `<li class="card">
+  <a href="${esc(v.link)}" target="_blank" rel="sponsored nofollow noopener"><img src="${esc(v.image)}" alt="${esc(v.name)}" loading="lazy" width="200" height="200"></a>
+  <div class="body">
+    <h3><a href="${esc(v.link)}" target="_blank" rel="sponsored nofollow noopener">${esc(v.name)}</a></h3>
+    <p class="price">${esc(v.price)}</p>
+    <p class="asof">영상 ${esc(when)} · 가격은 영상 만든 때 기준</p>
+    <a class="btn" href="${esc(v.link)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+    ${v.video ? `<p class="meta"><a href="${esc(v.video)}" target="_blank" rel="noopener">▶ 쇼츠 영상 보기</a></p>` : ''}
+  </div>
+</li>`;
+}
+
 // '요즘 많이 찾는' 품목(핫딜 게시판에 자주 올라온 품목을 쿠팡에서 찾은 결과). 상품이 있는 것만.
 const hot = (state.hot ?? []).filter((h) => list(`hot:${h.type}`).length);
 const hotDesc = '최근 2주 동안 여러 핫딜 게시판에 자주 올라온 품목을 쿠팡에서 찾아 모았습니다. 가격은 쿠팡 기준이라 게시판에 올라온 가격과 다를 수 있습니다.';
@@ -68,7 +92,7 @@ function page({ path: urlPath, title, description, body, items = [], crumbs = []
   const rel = notFound ? `${root}/` : depth ? '../'.repeat(depth) : './';
   const ld = !notFound && pageGraph({ base, path: urlPath, title, description, siteName: config.siteName, lang: config.lang, updatedAt: state.updatedAt, crumbs, items, faq });
   const ogImage = items[0]?.image || `${base}/og.png`;
-  const nav = [['', '홈'], ...(hot.length ? [['hot/', '요즘 많이 찾는']] : []), ['deals/', '가격 하락'], ['goldbox/', '골드박스'], ...sections.map((sec) => [`topic/${sec.slug}/`, sec.name])]
+  const nav = [['', '홈'], ...(shortsVideos.length ? [['shorts/', '쇼츠 상품']] : []), ...(hot.length ? [['hot/', '요즘 많이 찾는']] : []), ['deals/', '가격 하락'], ['goldbox/', '골드박스'], ...sections.map((sec) => [`topic/${sec.slug}/`, sec.name])]
     .map(([href, label]) => `<a href="${rel}${href}">${esc(label)}</a>`).join('');
   return `<!doctype html>
 <html lang="${config.lang}">
@@ -229,6 +253,16 @@ ${items.length ? `<h2>한눈에 비교</h2><div class="tablewrap"><table><thead>
 <h2>상품 목록</h2>${grid(items)}
 ${g.faq?.length ? `<h2>자주 묻는 질문</h2>${g.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}` : ''}
 ${related(g.section, { guide: g })}`,
+  });
+}
+
+if (shortsVideos.length) {
+  add({
+    path: '/shorts/', title: '쇼츠에 나온 상품 모음 — 로우프라이스 사자', description: shortsDesc,
+    crumbs: crumbsFor(null, { name: '쇼츠 상품', path: '/shorts/' }), shown: [],
+    body: `<p class="lead">${esc(shortsDesc)}</p>
+<p class="meta">영상에서 본 상품을 아래에서 찾아 '쿠팡에서 보기'를 누르세요.</p>
+<ul class="grid">${shortsVideos.map(shortsCard).join('\n')}</ul>`,
   });
 }
 

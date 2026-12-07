@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push: # 설정·코드를 바꾸면 바로 다시 배포
     branches: [main]
-    paths: ['site.config.json', 'src/**', 'templates/**']
+    paths: ['site.config.json', 'src/**', 'templates/**', 'shorts/**']
 
 permissions:
   contents: write
