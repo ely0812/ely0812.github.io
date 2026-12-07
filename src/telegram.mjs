@@ -66,7 +66,9 @@ if (config.telegram.hotDigest && state.hotDigestDate !== today0 && kstHour >= (c
     .filter((x) => x.p).slice(0, 5);
   if (top.length >= 3) {
     const lines = top.map(({ h, p }, i) => `${i + 1}. <b>${escAttr(h.q)}</b>\n    <a href="${escAttr(p.url)}">${escAttr(p.name)}</a>\n    ${p.price.toLocaleString('ko-KR')}원${p.rocket ? ' 🚀' : ''}`);
-    const text = `<i>${escAttr(config.disclosure)}</i>\n\n🔥 <b>요즘 많이 찾는 물건 TOP ${top.length}</b>\n최근 2주 핫딜 게시판에 자주 올라온 품목을 쿠팡에서 찾았어요. 가격은 쿠팡 기준이에요.\n\n${lines.join('\n\n')}\n\n📊 <a href="${config.baseUrl.replace(/\/$/, '')}/hot/">전체 보기</a>`;
+    // First line names the items so the channel list / notification preview shows what they are (2026-12-07).
+    const first = `<b>${top.slice(0, 3).map(({ h }) => escAttr(h.q)).join(' · ')}${top.length > 3 ? ' 등' : ''}</b>`;
+    const text = `${first}\n<i>${escAttr(config.disclosure)}</i>\n\n🔥 <b>요즘 많이 찾는 물건 TOP ${top.length}</b>\n최근 2주 핫딜 게시판에 자주 올라온 품목을 쿠팡에서 찾았어요. 가격은 쿠팡 기준이에요.\n\n${lines.join('\n\n')}\n\n📊 <a href="${config.baseUrl.replace(/\/$/, '')}/hot/">전체 보기</a>`;
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -123,6 +125,9 @@ for (const [id, d] of Object.entries(active)) {
       ...(d.kind === 'photo' ? { caption: edited } : { text: edited, link_preview_options: { is_disabled: true } }),
     });
   }
+  // The separate "특가 종료" reply message is off by default (2026-12-07 owner's call); the original
+  // post is still marked as ended above, which sends no notification.
+  if (!config.telegram.endReply) { delete active[id]; console.log(`⛔ 특가 종료 표시(답장 없음): ${d.name}`); continue; }
   const res = await send('sendMessage', {
     text: `⛔ <b>특가 종료</b>\n${esc(d.name)}\n${won(d.price)} → 지금 <b>${won(p.price)}</b>\n\n늦게 보신 분은 다음 알림을 기다려 주세요 🙏`,
     disable_notification: true,

@@ -547,7 +547,8 @@
       "insane": 50,
       "hot": 30
     },
-    "endRisePercent": 5
+    "endRisePercent": 5,
+    "endReply": false
   },
   "sections": [
     {
