@@ -133,8 +133,9 @@ for (const [id, d] of Object.entries(active)) {
 }
 
 for (const { product: p, before, percent, recordLow } of drops) {
-  // Disclosure goes first: SNS ad guidelines expect it at the top of the post.
-  const text = `<i>${esc(config.disclosure)}</i>\n\n${headline(percent, recordLow, p.history.length)}\n<b>${esc(p.name)}</b>\n${before.toLocaleString('ko-KR')}원 → <b>${p.price.toLocaleString('ko-KR')}원</b> (-${percent}%)\n${p.rocket ? '🚀 로켓배송\n' : ''}\n👉 <a href="${esc(p.url)}">쿠팡에서 보기</a>\n📊 <a href="${site}/deals/">오늘의 가격 하락 전체</a>`;
+  // Product name first so the channel list / notification preview shows what it is (2026-12-07 owner's call);
+  // the disclosure follows on the very next line, still at the top of the post.
+  const text = `<b>${esc(p.name)}</b>\n<i>${esc(config.disclosure)}</i>\n\n${headline(percent, recordLow, p.history.length)}\n${before.toLocaleString('ko-KR')}원 → <b>${p.price.toLocaleString('ko-KR')}원</b> (-${percent}%)\n${p.rocket ? '🚀 로켓배송\n' : ''}\n👉 <a href="${esc(p.url)}">쿠팡에서 보기</a>\n📊 <a href="${site}/deals/">오늘의 가격 하락 전체</a>`;
   // Fall back to a text message if Telegram cannot fetch the product image.
   let kind = 'photo';
   let res = await send('sendPhoto', { photo: p.image, caption: text });
