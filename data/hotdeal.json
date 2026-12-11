@@ -6605,7 +6605,7 @@
    "src": "ruliweb",
    "kw": "ABC 초콜릿",
    "type": "초콜릿",
-   "votes": 1,
+   "votes": 3,
    "day": "2026-12-11"
   },
   "e196dfb94986": {
@@ -6639,7 +6639,159 @@
    "type": "럭키박스",
    "votes": 0,
    "day": "2026-12-11"
+  },
+  "5da247a75b22": {
+   "id": "5da247a75b22",
+   "src": "ppomppu",
+   "kw": "스타벅스 캡슐커피 담기",
+   "type": "담기",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "c0f7aedebe0b": {
+   "id": "c0f7aedebe0b",
+   "src": "ppomppu",
+   "kw": "베어파우양털슬리퍼",
+   "type": "베어파우양털슬리퍼",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "8170ca9b8285": {
+   "id": "8170ca9b8285",
+   "src": "ppomppu",
+   "kw": "믈레코비타 우유",
+   "type": "우유",
+   "votes": 4,
+   "day": "2026-12-11"
+  },
+  "ee6f55516ce3": {
+   "id": "ee6f55516ce3",
+   "src": "ppomppu",
+   "kw": "지오다노 기모 트레이닝 팬츠",
+   "type": "팬츠",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "fe1b6fd3dbe2": {
+   "id": "fe1b6fd3dbe2",
+   "src": "ppomppu",
+   "kw": "크록스 바야밴드 클로그",
+   "type": "클로그",
+   "votes": 1,
+   "day": "2026-12-11"
+  },
+  "c8ef356424eb": {
+   "id": "c8ef356424eb",
+   "src": "ppomppu",
+   "kw": "와이씨리얼 친환경 머그 텀블러",
+   "type": "텀블러",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "dae88bd4cf1c": {
+   "id": "dae88bd4cf1c",
+   "src": "ppomppu",
+   "kw": "폴햄 코듀로이 팬츠",
+   "type": "팬츠",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "33997caa5ac5": {
+   "id": "33997caa5ac5",
+   "src": "ppomppu",
+   "kw": "시골내음 생생토마토즙",
+   "type": "생생토마토즙",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "d01775aad390": {
+   "id": "d01775aad390",
+   "src": "ppomppu",
+   "kw": "로렌츠 팜레시피 연어 강아지",
+   "type": "강아지",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "47bcda133616": {
+   "id": "47bcda133616",
+   "src": "ppomppu",
+   "kw": "경북 부사사과",
+   "type": "부사사과",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "45a07950e2fb": {
+   "id": "45a07950e2fb",
+   "src": "ppomppu",
+   "kw": "드립백커피 퀸오브하츠 스페셜티등급 코스타리카",
+   "type": "코스타리카",
+   "votes": 2,
+   "day": "2026-12-11"
+  },
+  "866384e211d8": {
+   "id": "866384e211d8",
+   "src": "ppomppu",
+   "kw": "락토바이오틱스맥스 프로바이오틱스 유산균 월분",
+   "type": "월분",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "31873d5afeac": {
+   "id": "31873d5afeac",
+   "src": "ppomppu",
+   "kw": "햇반 흑미",
+   "type": "흑미",
+   "votes": 5,
+   "day": "2026-12-11"
+  },
+  "a347cd73d9d1": {
+   "id": "a347cd73d9d1",
+   "src": "ruliweb",
+   "kw": "맘스터치",
+   "type": "맘스터치",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "d1c11dcb20f9": {
+   "id": "d1c11dcb20f9",
+   "src": "ruliweb",
+   "kw": "로지텍 WAVE KEYS FOR",
+   "type": "로지텍",
+   "votes": 1,
+   "day": "2026-12-11"
+  },
+  "dbde39b6abf6": {
+   "id": "dbde39b6abf6",
+   "src": "ruliweb",
+   "kw": "하겐다즈 파인트",
+   "type": "파인트",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "976c7a69ae1f": {
+   "id": "976c7a69ae1f",
+   "src": "ruliweb",
+   "kw": "메탈로보트혼 SIDE MS 건담",
+   "type": "건담",
+   "votes": 4,
+   "day": "2026-12-11"
+  },
+  "bcac94af00f4": {
+   "id": "bcac94af00f4",
+   "src": "clien",
+   "kw": "메리 윈터",
+   "type": "윈터",
+   "votes": 0,
+   "day": "2026-12-11"
+  },
+  "acfc479f87b1": {
+   "id": "acfc479f87b1",
+   "src": "clien",
+   "kw": "로지텍 Wave Keys for",
+   "type": "로지텍",
+   "votes": 0,
+   "day": "2026-12-11"
   }
  },
- "fetchedAt": "2026-12-11T07:38:50.883Z"
+ "fetchedAt": "2026-12-11T11:19:27.875Z"
 }
