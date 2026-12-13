@@ -7373,7 +7373,7 @@
    "src": "ruliweb",
    "kw": "천연사이다제로",
    "type": "천연사이다제로",
-   "votes": 2,
+   "votes": 3,
    "day": "2026-12-13"
   },
   "5399bac7c2e0": {
@@ -7455,7 +7455,143 @@
    "type": "하네다",
    "votes": 1,
    "day": "2026-12-13"
+  },
+  "c6af0eda1753": {
+   "id": "c6af0eda1753",
+   "src": "ppomppu",
+   "kw": "부광약품 시린메드 에프 치약",
+   "type": "치약",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "59c6f1f35be0": {
+   "id": "59c6f1f35be0",
+   "src": "ppomppu",
+   "kw": "빌리스홈 퍼펙트듀얼 플로럴 캡슐세제",
+   "type": "캡슐세제",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "defbc9138ebb": {
+   "id": "defbc9138ebb",
+   "src": "ppomppu",
+   "kw": "훈연 초벌 막창",
+   "type": "막창",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "0c8f7ef168e0": {
+   "id": "0c8f7ef168e0",
+   "src": "ppomppu",
+   "kw": "햇 고구마 한입사이즈",
+   "type": "한입사이즈",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "c2d82c7ef5bf": {
+   "id": "c2d82c7ef5bf",
+   "src": "ppomppu",
+   "kw": "아워홈 온더고 간편도시락",
+   "type": "간편도시락",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "9ce983ed587f": {
+   "id": "9ce983ed587f",
+   "src": "ppomppu",
+   "kw": "카스 올제로 무알콜 라임",
+   "type": "무알콜",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "2795ace42d2b": {
+   "id": "2795ace42d2b",
+   "src": "ppomppu",
+   "kw": "리바이스 릴렉스드 스트레이트 진",
+   "type": "스트레이트",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "52866ea71ece": {
+   "id": "52866ea71ece",
+   "src": "ppomppu",
+   "kw": "고당도 제주 콜라비 로얄과",
+   "type": "로얄과",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "156b1ce53e7d": {
+   "id": "156b1ce53e7d",
+   "src": "ppomppu",
+   "kw": "한돈 삼겹살 큐브",
+   "type": "큐브",
+   "votes": 3,
+   "day": "2026-12-13"
+  },
+  "7b02d9aff287": {
+   "id": "7b02d9aff287",
+   "src": "ppomppu",
+   "kw": "구운란 대란",
+   "type": "대란",
+   "votes": 3,
+   "day": "2026-12-13"
+  },
+  "b2676eea4cb8": {
+   "id": "b2676eea4cb8",
+   "src": "ppomppu",
+   "kw": "수육 보쌈용 삼겹살",
+   "type": "삼겹살",
+   "votes": 8,
+   "day": "2026-12-13"
+  },
+  "5ca7c762aaae": {
+   "id": "5ca7c762aaae",
+   "src": "ppomppu",
+   "kw": "블랙빈 탈모샴푸",
+   "type": "탈모샴푸",
+   "votes": 1,
+   "day": "2026-12-13"
+  },
+  "21a818c80cb0": {
+   "id": "21a818c80cb0",
+   "src": "ppomppu",
+   "kw": "설탕줄인 생강진액",
+   "type": "생강진액",
+   "votes": 2,
+   "day": "2026-12-13"
+  },
+  "8bf3e589ec09": {
+   "id": "8bf3e589ec09",
+   "src": "ppomppu",
+   "kw": "통영 생굴",
+   "type": "생굴",
+   "votes": 8,
+   "day": "2026-12-13"
+  },
+  "27d1cf20d040": {
+   "id": "27d1cf20d040",
+   "src": "ruliweb",
+   "kw": "해외여행 Esim 하루",
+   "type": "하루",
+   "votes": 1,
+   "day": "2026-12-13"
+  },
+  "b4134f45d5e7": {
+   "id": "b4134f45d5e7",
+   "src": "ruliweb",
+   "kw": "프로아트",
+   "type": "프로아트",
+   "votes": 0,
+   "day": "2026-12-13"
+  },
+  "839ff154b76f": {
+   "id": "839ff154b76f",
+   "src": "ruliweb",
+   "kw": "후레쉬베리",
+   "type": "후레쉬베리",
+   "votes": 3,
+   "day": "2026-12-13"
   }
  },
- "fetchedAt": "2026-12-13T04:42:31.330Z"
+ "fetchedAt": "2026-12-13T08:22:15.889Z"
 }
