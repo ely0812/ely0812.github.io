@@ -8461,7 +8461,7 @@
    "src": "ruliweb",
    "kw": "빙그레 투게더 요맘때 파인트",
    "type": "파인트",
-   "votes": 2,
+   "votes": 3,
    "day": "2026-12-14"
   },
   "18ee9831e8e8": {
@@ -8941,7 +8941,7 @@
    "src": "ppomppu",
    "kw": "BHC 뿌링치킨 브리또",
    "type": "브리또",
-   "votes": 0,
+   "votes": 4,
    "day": "2026-12-16"
   },
   "029214a6474c": {
@@ -8949,7 +8949,7 @@
    "src": "ppomppu",
    "kw": "한입 삼겹살 총",
    "type": "삼겹살",
-   "votes": 0,
+   "votes": 3,
    "day": "2026-12-16"
   },
   "e1ea8d3a6ed1": {
@@ -8957,7 +8957,7 @@
    "src": "ppomppu",
    "kw": "종근당건강 락토핏 골드",
    "type": "골드",
-   "votes": 0,
+   "votes": 4,
    "day": "2026-12-16"
   },
   "dca9be151c64": {
@@ -8973,14 +8973,14 @@
    "src": "ppomppu",
    "kw": "햇반",
    "type": "햇반",
-   "votes": 0,
+   "votes": 12,
    "day": "2026-12-16"
   },
   "f5301c18c1fa": {
    "id": "f5301c18c1fa",
    "src": "ppomppu",
-   "kw": "돈육삼겹살살",
-   "type": "돈육삼겹살살",
+   "kw": "이베리코",
+   "type": "이베리코",
    "votes": 0,
    "day": "2026-12-16"
   },
@@ -9055,7 +9055,79 @@
    "type": "미니립밤",
    "votes": 0,
    "day": "2026-12-16"
+  },
+  "fecc3e29ad28": {
+   "id": "fecc3e29ad28",
+   "src": "ppomppu",
+   "kw": "농심 신라면",
+   "type": "신라면",
+   "votes": 0,
+   "day": "2026-12-16"
+  },
+  "f06ff45f7ad5": {
+   "id": "f06ff45f7ad5",
+   "src": "ppomppu",
+   "kw": "하림 크런치킹",
+   "type": "크런치킹",
+   "votes": 4,
+   "day": "2026-12-16"
+  },
+  "f4edd56eccdc": {
+   "id": "f4edd56eccdc",
+   "src": "ppomppu",
+   "kw": "더치앤빈 원두커피",
+   "type": "원두커피",
+   "votes": 7,
+   "day": "2026-12-16"
+  },
+  "0b4a8af7fca1": {
+   "id": "0b4a8af7fca1",
+   "src": "ppomppu",
+   "kw": "자숙 대게 수율",
+   "type": "수율",
+   "votes": 0,
+   "day": "2026-12-16"
+  },
+  "1c6cb0a36ab3": {
+   "id": "1c6cb0a36ab3",
+   "src": "ppomppu",
+   "kw": "매콤한 석박지",
+   "type": "석박지",
+   "votes": 0,
+   "day": "2026-12-16"
+  },
+  "e9e55bfaac6d": {
+   "id": "e9e55bfaac6d",
+   "src": "ppomppu",
+   "kw": "세척 부사 사과 가정용",
+   "type": "사과",
+   "votes": 0,
+   "day": "2026-12-16"
+  },
+  "7221cabc3342": {
+   "id": "7221cabc3342",
+   "src": "ppomppu",
+   "kw": "아망떼 물티슈 아띠",
+   "type": "아띠",
+   "votes": 1,
+   "day": "2026-12-16"
+  },
+  "a2baed7261c7": {
+   "id": "a2baed7261c7",
+   "src": "ppomppu",
+   "kw": "롯데 구구크러스터",
+   "type": "구구크러스터",
+   "votes": 5,
+   "day": "2026-12-16"
+  },
+  "79b02038877d": {
+   "id": "79b02038877d",
+   "src": "ruliweb",
+   "kw": "위키드",
+   "type": "위키드",
+   "votes": 0,
+   "day": "2026-12-16"
   }
  },
- "fetchedAt": "2026-12-15T15:31:56.234Z"
+ "fetchedAt": "2026-12-15T19:12:36.048Z"
 }
