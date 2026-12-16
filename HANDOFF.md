@@ -65,6 +65,7 @@ test/seo.test.mjs       SEO 도우미 테스트 7개
 .github/workflows/daily.yml      매시 13분 + 설정·코드 push 때: collect → build → notify → data 커밋 → Pages 배포
 .github/workflows/heartbeat.yml  'heartbeat' 환경 대기 타이머(55분)로 daily를 매시간 재실행하는 보조 장치
 .github/workflows/check.yml      수동: API 점검 + 텔레그램 테스트
+.github/workflows/post-one.yml   수동: 고른 상품 하나를 텔레그램에 올림(src/post-one.mjs). 입력 keyword(상품 이름), vendor_item_id, send(끄면 미리보기). 가격·링크는 API 검색으로 다시 받고, 보내면 그날 자동 알림 중복 방지·종료 표시용으로 state에 기록. 사용자가 준 공유 링크는 파트너스 링크가 아니므로 쓰지 않음(2026-12-16)
 ```
 
 ### 사이트 구성
