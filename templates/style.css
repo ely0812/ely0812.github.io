@@ -54,3 +54,26 @@ footer { border-top: 1px solid var(--line); padding: 24px 16px; text-align: cent
 .tg { display: block; padding: 10px 14px; border-radius: 10px; text-decoration: none; font-size: 14px; background: #229ED9; color: #fff; }
 .tg-top { margin: 0 0 16px; }
 .tg-bottom { margin: 40px 0 0; padding: 16px; text-align: center; font-size: 16px; }
+
+#short-list li[hidden],#short-search[hidden]{display:none}
+#short-search{margin:16px 0 18px}
+#short-search label{display:block;font-weight:650;margin-bottom:6px}
+#short-search div{display:flex;gap:8px}
+#find-short,#clear-short{font:inherit;color:inherit;background:var(--card);border:1px solid currentColor;border-radius:10px;min-height:44px;padding:0 12px}
+#find-short{flex:1;min-width:0;width:100%;font-size:16px}
+#clear-short{cursor:pointer}
+#found-shorts{display:block;margin:8px 0;font-size:14px}
+#short-list .card h3{-webkit-line-clamp:4}
+#short-list .body{min-width:0;overflow-wrap:anywhere}
+#short-list .card>a[hidden]{display:none}
+@media (max-width:640px){
+ #short-list{grid-template-columns:1fr}
+ #short-list .card{flex-direction:row;align-items:flex-start}
+ #short-list .card>a:first-child{width:29%;margin:12px 0 0 10px}
+ #short-list .card>a:first-child img{border-radius:8px}
+ #short-list .card .btn{padding:11px 6px}
+ #short-list .meta{margin:0}
+}
+#short-days{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#short-days button{background:var(--card);color:inherit;border-radius:14px;font:inherit;font-size:14px;min-height:44px;padding:0 10px;cursor:pointer;border:1px solid currentColor}
+#short-days button[aria-pressed=true]{background:#174634;color:white}
