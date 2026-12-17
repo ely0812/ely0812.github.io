@@ -1,0 +1,63 @@
+name: Refresh verified Shorts
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        required: true
+        description: SHA256 of the verified schedule
+        type: string
+      cutoff:
+        required: true
+        description: UTC epoch seconds up to which all eligible videos were public
+        type: string
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build only from products already cleared for display
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          VERIFIED_HASH: ${{ inputs.manifest }}
+          CUTOFF: ${{ inputs.cutoff }}
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {visible} from './src/shorts-list.mjs';
+          const path='shorts/videos.json';
+          const raw=readFileSync(path);
+          if(createHash('sha256').update(raw).digest('hex')!==process.env.VERIFIED_HASH)throw Error('schedule changed');
+          const now=Date.now(), at=Number(process.env.CUTOFF)*1000;
+          if(!Number.isSafeInteger(at)||at>now||now-at>600000)throw Error('stale snapshot');
+          const all=JSON.parse(raw).videos;
+          const videos=visible(all,at);
+          if(!videos.length||visible(all,now).length!==videos.length)throw Error('visibility changed');
+          writeFileSync(path,JSON.stringify({videos}));
+          JS
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
