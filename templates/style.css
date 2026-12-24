@@ -77,3 +77,6 @@ footer { border-top: 1px solid var(--line); padding: 24px 16px; text-align: cent
 #short-days{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #short-days button{background:var(--card);color:inherit;border-radius:14px;font:inherit;font-size:14px;min-height:44px;padding:0 10px;cursor:pointer;border:1px solid currentColor}
 #short-days button[aria-pressed=true]{background:#174634;color:white}
+
+#short-list .clip-name { margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+#short-list .clip-name span { color: inherit; }

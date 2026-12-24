@@ -42,11 +42,14 @@ function shortsCard(v) {
   const date = new Date(publishTime(v));
   const when = kstDate(date);
   const hour = v.publishAt ? new Date(date.getTime() + 9 * 36e5).toISOString().slice(11,16) : '';
-  return `<li class="card" data-date="${esc(when)}">
+  // The daily push writes the title the video was uploaded with, so new videos become searchable by themselves.
+  const title = typeof v.title === 'string' ? v.title.replace(/^\s*\[광고\]\s*/, '') : '';
+  return `<li class="card" data-date="${esc(when)}" data-time="${esc(hour)}">
   <a href="${esc(v.link)}" target="_blank" rel="sponsored nofollow noopener"><img src="${esc(v.image)}" alt="${esc(v.name)}" loading="lazy" width="200" height="200"></a>
   <div class="body">
     <h3><a href="${esc(v.link)}" target="_blank" rel="sponsored nofollow noopener">${esc(v.name)}</a></h3>
     <p class="price">${esc(v.price)}</p>
+    ${title ? `<p class="clip-name">영상 제목 · <span>${esc(title)}</span></p>` : ''}
     <p class="asof">영상 ${esc(when)} ${hour} · 제작 당시 가격</p>
     <a class="btn" href="${esc(v.link)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
     ${v.video ? `<p class="meta"><a href="${esc(v.video)}" target="_blank" rel="noopener">▶ 쇼츠 영상 보기</a></p>` : ''}
@@ -265,7 +268,7 @@ if (shortsVideos.length) {
     body: `<p class="meta">영상 제작 당시 가격입니다. 구매 전 가격과 옵션을 확인하세요.</p>
 <div id="short-search" hidden>
   <label for="find-short">영상에서 본 상품 찾기</label>
-  <div><input type="search" id="find-short" placeholder="상품명, 브랜드 또는 월/일" autocomplete="off"><button type="button" id="clear-short">전체 보기</button></div>
+  <div><input type="search" id="find-short" placeholder="영상 제목, 상품명, 날짜" autocomplete="off"><button type="button" id="clear-short">전체 보기</button></div>
   <div id="short-days" role="group" aria-label="최근 영상 날짜 선택"></div>
   <output id="found-shorts" aria-live="polite"></output>
 </div>
